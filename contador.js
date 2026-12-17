@@ -1,6 +1,5 @@
 "use strict";
 
-const entradaArchivo = document.getElementById("archivo");
 const estado = document.getElementById("estado");
 const nombreArchivo = document.getElementById("nombre-archivo");
 
@@ -16,7 +15,6 @@ const campos = {
 };
 
 const letras = "a-zñáéíóúü";
-let seleccionManual = false;
 
 const patronesPersonajes = {
   lazaro: new RegExp(`(^|[^${letras}])lázaro(?=$|[^${letras}])`, "gu"),
@@ -25,31 +23,6 @@ const patronesPersonajes = {
   arcipreste: new RegExp(`(^|[^${letras}])arcipreste(?=$|[^${letras}])`, "gu"),
   mujer: new RegExp(`(^|[^${letras}])mi\\s+mujer(?=$|[^${letras}])`, "gu")
 };
-
-entradaArchivo.addEventListener("change", async () => {
-  const archivo = entradaArchivo.files && entradaArchivo.files[0];
-  if (!archivo) {
-    return;
-  }
-
-  seleccionManual = true;
-
-  if (!archivo.name.toLocaleLowerCase("es").endsWith(".txt") && archivo.type !== "text/plain") {
-    estado.textContent = "El archivo seleccionado no parece ser un TXT. Elige un archivo de texto.";
-    return;
-  }
-
-  estado.textContent = "Leyendo y analizando el archivo…";
-  nombreArchivo.textContent = archivo.name;
-
-  try {
-    const texto = await archivo.text();
-    mostrarResultados(texto);
-    estado.textContent = "Análisis completado.";
-  } catch (error) {
-    estado.textContent = `No se pudo leer el archivo: ${error.message}`;
-  }
-});
 
 function contarCoincidencias(texto, patron) {
   patron.lastIndex = 0;
@@ -80,20 +53,11 @@ async function cargarArchivoAutomaticamente() {
       throw new Error(`el servidor respondió con el estado ${respuesta.status}`);
     }
 
-    const texto = await respuesta.text();
-    if (seleccionManual) {
-      return;
-    }
-
-    mostrarResultados(texto);
+    mostrarResultados(await respuesta.text());
     nombreArchivo.textContent = "lazarillo_limpio.txt";
     estado.textContent = "Análisis completado.";
   } catch (error) {
-    if (seleccionManual) {
-      return;
-    }
-
-    estado.textContent = `No se pudo cargar lazarillo_limpio.txt automáticamente: ${error.message} Puedes seleccionarlo manualmente.`;
+    estado.textContent = `No se pudo cargar lazarillo_limpio.txt: ${error.message} Comprueba que esté en la misma carpeta que index.html.`;
   }
 }
 

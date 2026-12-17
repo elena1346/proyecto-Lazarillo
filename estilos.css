@@ -79,41 +79,6 @@ h2 {
   color: var(--secundario);
 }
 
-.boton-archivo {
-  display: inline-block;
-  padding: 10px 16px;
-  border-radius: 8px;
-  background: var(--acento);
-  color: var(--blanco);
-  cursor: pointer;
-  font-weight: 650;
-  transition: background-color 120ms ease;
-}
-
-.boton-archivo:hover {
-  background: var(--acento-hover);
-}
-
-.boton-archivo:focus-within,
-.boton-archivo:focus-visible {
-  outline: 3px solid #9ed5c7;
-  outline-offset: 3px;
-}
-
-#archivo {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  clip-path: inset(50%);
-}
-
-#archivo:focus-visible + .boton-archivo {
-  outline: 3px solid #9ed5c7;
-}
-
 .nota {
   margin: 14px 0 0;
   color: var(--secundario);
